@@ -11,7 +11,7 @@ body {
     color: var(--cafe-escuro);
 }
 
-/* ===== NAVBAR ===== */
+
 .navbar {
     background-color: var(--cafe-escuro);
 }
@@ -40,7 +40,7 @@ body {
     border-radius: 50%;
 }
 
-/* ===== BANNER ===== */
+
 .banner {
     padding: 90px 0;
     color: var(--branco);
@@ -61,7 +61,7 @@ body {
     margin: 20px 0 10px;
 }
 
-/* ===== BOTÃO PADRÃO ===== */
+
 .btn-cafe {
     background-color: var(--cafe);
     color: var(--branco);
@@ -75,7 +75,7 @@ body {
     color: var(--branco);
 }
 
-/* ===== CARDS DO CARDÁPIO ===== */
+
 .titulo-secao {
     font-weight: 700;
     margin-bottom: 24px;
@@ -120,7 +120,6 @@ body {
     font-size: 1.2rem;
 }
 
-/* ===== MODAL ===== */
 .modal-content {
     border: none;
     border-radius: 24px;
@@ -146,7 +145,7 @@ body {
     border-top: none;
 }
 
-/* ===== QUANTIDADE (modal e carrinho) ===== */
+
 .quantidade {
     display: flex;
     align-items: center;
@@ -167,7 +166,6 @@ body {
     color: var(--branco);
 }
 
-/* ===== CARRINHO ===== */
 .offcanvas {
     background-color: var(--creme);
 }
