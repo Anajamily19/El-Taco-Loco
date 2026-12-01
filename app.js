@@ -1,4 +1,4 @@
-// LISTA DE PRODUTOS
+
 const produtos = [
     {
         id: 1,
@@ -58,12 +58,12 @@ const produtos = [
     },
 ];
 
-// VARIÁVEIS DO SISTEMA
+
 let carrinho = [];
 let produtoSelecionado = null;
 let quantidade = 1;
 
-// ELEMENTOS DO HTML
+
 const listaProdutos = document.getElementById("lista-produtos");
 const itensCarrinho = document.querySelector("#carrinho .offcanvas-body ul");
 const contador = document.getElementById("contador");
@@ -85,7 +85,7 @@ const modal = new bootstrap.Modal(
     document.getElementById("modalProduto")
 );
 
-// FORMATAR PREÇOS
+
 function formatarPreco(valor) {
     return valor.toLocaleString("pt-BR", {
         style: "currency",
@@ -93,7 +93,7 @@ function formatarPreco(valor) {
     });
 }
 
-// MOSTRAR PRODUTOS NA TELA
+
 function renderizarProdutos() {
     listaProdutos.innerHTML = "";
 
@@ -130,7 +130,7 @@ function renderizarProdutos() {
     });
 }
 
-// ABRIR MODAL DO PRODUTO
+
 function abrirModal(id) {
     produtoSelecionado = produtos.find((produto) => produto.id === id);
 
@@ -149,7 +149,7 @@ function abrirModal(id) {
     modal.show();
 }
 
-// ATUALIZAR INFORMAÇÕES DO MODAL
+
 function atualizarModal() {
     modalQtd.textContent = quantidade;
 
@@ -158,13 +158,13 @@ function atualizarModal() {
     btnAdicionar.textContent = `Adicionar ${formatarPreco(subtotal)}`;
 }
 
-// AUMENTAR QUANTIDADE NO MODAL
+
 document.getElementById("btn-mais").addEventListener("click", () => {
     quantidade++;
     atualizarModal();
 });
 
-// DIMINUIR QUANTIDADE NO MODAL
+
 document.getElementById("btn-menos").addEventListener("click", () => {
     if (quantidade > 1) {
         quantidade--;
@@ -172,7 +172,7 @@ document.getElementById("btn-menos").addEventListener("click", () => {
     }
 });
 
-// ADICIONAR PRODUTO AO CARRINHO
+
 btnAdicionar.addEventListener("click", () => {
     if (!produtoSelecionado) return;
 
@@ -181,7 +181,7 @@ btnAdicionar.addEventListener("click", () => {
     modal.hide();
 });
 
-// REMOVER PRODUTO DO CARRINHO PELO MODAL
+
 btnRemover.addEventListener("click", () => {
     if (!produtoSelecionado) return;
 
@@ -190,7 +190,7 @@ btnRemover.addEventListener("click", () => {
     modal.hide();
 });
 
-// FUNÇÃO PARA ADICIONAR PRODUTO
+
 function adicionarAoCarrinho(produto, qtd) {
     const item = carrinho.find((item) => item.id === produto.id);
 
@@ -209,7 +209,7 @@ function adicionarAoCarrinho(produto, qtd) {
     atualizarCarrinho();
 }
 
-// ALTERAR QUANTIDADE DO PRODUTO NO CARRINHO
+
 function alterarQuantidade(id, valor) {
     const item = carrinho.find((item) => item.id === id);
 
@@ -224,14 +224,14 @@ function alterarQuantidade(id, valor) {
     }
 }
 
-// REMOVER PRODUTO DO CARRINHO
+
 function removerDoCarrinho(id) {
     carrinho = carrinho.filter((item) => item.id !== id);
 
     atualizarCarrinho();
 }
 
-// MOSTRAR ITENS DO CARRINHO
+
 function renderizarCarrinho() {
     itensCarrinho.innerHTML = "";
 
@@ -282,13 +282,13 @@ function renderizarCarrinho() {
         `;
     });
 
-    // CALCULAR VALOR TOTAL
+    
     const valorTotal = carrinho.reduce(
         (soma, item) => soma + item.preco * item.quantidade,
         0
     );
 
-    // CALCULAR QUANTIDADE DE ITENS
+   
     const totalItens = carrinho.reduce(
         (soma, item) => soma + item.quantidade,
         0
@@ -298,19 +298,19 @@ function renderizarCarrinho() {
     contador.textContent = totalItens;
 }
 
-// ATUALIZAR CARRINHO
+
 function atualizarCarrinho() {
     renderizarCarrinho();
     salvarCarrinho();
 }
 
-// LIMPAR CARRINHO
+
 document.getElementById("btn-limpar").addEventListener("click", () => {
     carrinho = [];
     atualizarCarrinho();
 });
 
-// FINALIZAR PEDIDO
+
 document.getElementById("btn-finalizar").addEventListener("click", () => {
     if (carrinho.length === 0) {
         alert("Adicione algum produto antes de finalizar!");
@@ -323,7 +323,7 @@ document.getElementById("btn-finalizar").addEventListener("click", () => {
     atualizarCarrinho();
 });
 
-// SALVAR CARRINHO NO NAVEGADOR
+
 async function salvarCarrinho() {
     await fetch("/api/carrinho", {
         method: "PUT",
@@ -332,7 +332,7 @@ async function salvarCarrinho() {
     })
 }
 
-// CARREGAR CARRINHO SALVO
+
 async function carregarCarrinho() {
     try {
         const respota = await fetch("/api/carrinho")
